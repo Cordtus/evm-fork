@@ -39,3 +39,8 @@ tests/systemtests/testnet
 .testnets
 
 .claude/
+
+# Local POC runtime state
+.evmd/
+ibc_08-wasm_client_data/
+evmd/ibc_08-wasm_client_data/

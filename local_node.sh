@@ -13,6 +13,7 @@ LOGLEVEL="info"
 CHAINDIR="$HOME/.evmd"
 
 BASEFEE=10000000
+BLOCK_MAX_GAS="${BLOCK_MAX_GAS:-50000000}"
 
 # Path variables
 CONFIG_TOML=$CHAINDIR/config/config.toml
@@ -247,7 +248,7 @@ if [[ $overwrite == "y" || $overwrite == "Y" ]]; then
   jq '.app_state.erc20.native_precompiles=["0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"]' "$GENESIS" >"$TMP_GENESIS" && mv "$TMP_GENESIS" "$GENESIS"
   jq '.app_state.erc20.token_pairs=[{contract_owner:1,erc20_address:"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",denom:"atest",enabled:true}]' "$GENESIS" >"$TMP_GENESIS" && mv "$TMP_GENESIS" "$GENESIS"
 
-  jq '.consensus.params.block.max_gas="10000000"' "$GENESIS" >"$TMP_GENESIS" && mv "$TMP_GENESIS" "$GENESIS"
+  jq --arg block_max_gas "$BLOCK_MAX_GAS" '.consensus.params.block.max_gas=$block_max_gas' "$GENESIS" >"$TMP_GENESIS" && mv "$TMP_GENESIS" "$GENESIS"
 
   # Change proposal periods
   sed -i.bak 's/"max_deposit_period": "172800s"/"max_deposit_period": "30s"/g' "$GENESIS"
