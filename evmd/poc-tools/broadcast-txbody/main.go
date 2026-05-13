@@ -24,6 +24,7 @@ import (
 	"github.com/cosmos/gogoproto/proto"
 	ibcwasmtypes "github.com/cosmos/ibc-go/modules/light-clients/08-wasm/v11/types"
 	ibctypes "github.com/cosmos/ibc-go/v11/modules/core/types"
+	attestations "github.com/cosmos/ibc-go/v11/modules/light-clients/attestations"
 )
 
 type proofAPIResponse struct {
@@ -56,6 +57,7 @@ func main() {
 	authtypes.RegisterInterfaces(enc.InterfaceRegistry)
 	ibctypes.RegisterInterfaces(enc.InterfaceRegistry)
 	ibcwasmtypes.RegisterInterfaces(enc.InterfaceRegistry)
+	attestations.RegisterInterfaces(enc.InterfaceRegistry)
 
 	raw, err := os.ReadFile(*input)
 	if err != nil {

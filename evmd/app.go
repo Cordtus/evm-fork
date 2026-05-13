@@ -55,6 +55,7 @@ import (
 	ibcexported "github.com/cosmos/ibc-go/v11/modules/core/exported"
 	ibckeeper "github.com/cosmos/ibc-go/v11/modules/core/keeper"
 	ibctm "github.com/cosmos/ibc-go/v11/modules/light-clients/07-tendermint"
+	attestations "github.com/cosmos/ibc-go/v11/modules/light-clients/attestations"
 	ibctesting "github.com/cosmos/ibc-go/v11/testing"
 
 	autocliv1 "cosmossdk.io/api/cosmos/autocli/v1"
@@ -571,6 +572,8 @@ func NewExampleApp(
 	clientKeeper.AddRoute(ibctm.ModuleName, &tmLightClientModule)
 	wasmLightClientModule := ibcwasm.NewLightClientModule(app.WasmClientKeeper, storeProvider)
 	clientKeeper.AddRoute(ibcwasmtypes.ModuleName, &wasmLightClientModule)
+	attestationsLightClientModule := attestations.NewLightClientModule(appCodec, storeProvider)
+	clientKeeper.AddRoute(attestations.ModuleName, &attestationsLightClientModule)
 
 	// Override the ICS20 app module
 	transferModule := transfer.NewAppModule(app.TransferKeeper)
@@ -603,6 +606,7 @@ func NewExampleApp(
 		ibc.NewAppModule(app.IBCKeeper),
 		ibctm.NewAppModule(tmLightClientModule),
 		ibcwasm.NewAppModule(app.WasmClientKeeper),
+		attestations.NewAppModule(attestationsLightClientModule),
 		transferModule,
 		// Cosmos EVM modules
 		vmModule,
